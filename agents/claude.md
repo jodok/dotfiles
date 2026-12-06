@@ -11,7 +11,12 @@ above. Mechanics inside Claude Code:
   openai/codex-plugin-cc plugin (it picks up `~/.codex/config.toml`).
   Delegate to them through the plugin's slash commands and skills, never
   through hand-rolled bash wrappers. In sessions where the plugin is not
-  loaded (e.g. the desktop app), fall back to Claude subagents rather than
-  wrapping the `codex` CLI by hand.
+  loaded (e.g. the desktop app) but is installed on the machine, call its
+  own runtime script directly:
+  `node ~/.claude/plugins/cache/openai-codex/codex/<version>/scripts/codex-companion.mjs`
+  with `task`, `status`, `result`, `cancel` or `review`, from the worktree
+  the job belongs to. That is the plugin's interface, not a wrapper. Fall
+  back to Claude subagents only when the plugin is not installed at all;
+  never wrap the `codex` CLI by hand.
 - Claude models (sonnet-5, opus-4.8, fable-5) run via the Agent tool's
   `model` parameter.
